@@ -1,6 +1,6 @@
 # Contacts Management System
 
-A secure Contacts Management RESTful API built with **C#, .NET 8, ASP.NET Core Web API, Entity Framework Core, and SQL Server**, following **Clean Architecture** principles.
+A secure Contacts Management RESTful API built with **C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, and SQL Server**, following **Clean Architecture** principles.
 
 The project focuses on building a maintainable backend application with clear separation of concerns, domain-driven business rules, secure authentication and authorization, controlled data access, and activity auditing.
 
@@ -82,7 +82,7 @@ Access is restricted to users with the Admin role.
 | Category | Technology |
 |---|---|
 | Language | C# |
-| Framework | .NET 8 |
+| Framework | .NET 10 |
 | API | ASP.NET Core Web API |
 | ORM | Entity Framework Core |
 | Database | Microsoft SQL Server |
@@ -273,7 +273,7 @@ Keeps domain rules, application logic, infrastructure, and API responsibilities 
 
 - Windows.
 - Visual Studio 2022 or newer.
-- .NET 8 SDK.
+- .NET 10 SDK.
 - Microsoft SQL Server.
 - SQL Server Management Studio (SSMS).
 
@@ -296,7 +296,7 @@ Example:
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=ContactsDB;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "YourConnection"
   }
 }
 ```

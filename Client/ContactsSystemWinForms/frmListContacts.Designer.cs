@@ -1,187 +1,274 @@
-﻿namespace ContactsSystemWinForms
+﻿
+namespace ContactsSystemWinForms
 {
     partial class frmListContacts
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
+
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            Button btnAddNewContact;
-            Button button1;
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlHeader = new Panel();
+            btnAddNewContact = new Button();
+            button1 = new Button();
+            lblSubtitle = new Label();
             lblTitle = new Label();
-            dgvAllContacts = new DataGridView();
-            contextMenuStrip1 = new ContextMenuStrip(components);
-            editToolStripMenuItem = new ToolStripMenuItem();
-            deleteToolStripMenuItem = new ToolStripMenuItem();
-            contextMenuStrip2 = new ContextMenuStrip(components);
+            pnlSearch = new Panel();
             textBox3 = new TextBox();
             lblSearchEmail = new Label();
             textBox2 = new TextBox();
             lblSearchPhone = new Label();
             textBox1 = new TextBox();
             lblSearchName = new Label();
-            pnlSearch = new Panel();
-            btnAddNewContact = new Button();
-            button1 = new Button();
+            dgvAllContacts = new DataGridView();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            editToolStripMenuItem = new ToolStripMenuItem();
+            deleteToolStripMenuItem = new ToolStripMenuItem();
+            contextMenuStrip2 = new ContextMenuStrip(components);
             pnlHeader.SuspendLayout();
+            pnlSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAllContacts).BeginInit();
             contextMenuStrip1.SuspendLayout();
-            pnlSearch.SuspendLayout();
             SuspendLayout();
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(41, 65, 92);
+            pnlHeader.Controls.Add(btnAddNewContact);
+            pnlHeader.Controls.Add(button1);
+            pnlHeader.Controls.Add(lblSubtitle);
+            pnlHeader.Controls.Add(lblTitle);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(3, 4, 3, 4);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Padding = new Padding(32, 24, 32, 24);
+            pnlHeader.Size = new Size(1514, 140);
+            pnlHeader.TabIndex = 0;
             // 
             // btnAddNewContact
             // 
             btnAddNewContact.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnAddNewContact.BackColor = Color.FromArgb(41, 128, 185);
+            btnAddNewContact.BackColor = Color.FromArgb(37, 99, 235);
             btnAddNewContact.Cursor = Cursors.Hand;
             btnAddNewContact.FlatAppearance.BorderSize = 0;
+            btnAddNewContact.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 78, 216);
             btnAddNewContact.FlatStyle = FlatStyle.Flat;
-            btnAddNewContact.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
+            btnAddNewContact.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnAddNewContact.ForeColor = Color.White;
-            btnAddNewContact.Location = new Point(1107, 26);
-            btnAddNewContact.Margin = new Padding(4);
+            btnAddNewContact.Location = new Point(1234, 39);
+            btnAddNewContact.Margin = new Padding(3, 4, 3, 4);
             btnAddNewContact.Name = "btnAddNewContact";
-            btnAddNewContact.Size = new Size(180, 48);
-            btnAddNewContact.TabIndex = 1;
-            btnAddNewContact.Text = "+ Add New Contact";
+            btnAddNewContact.Size = new Size(234, 56);
+            btnAddNewContact.TabIndex = 2;
+            btnAddNewContact.Text = "+  Add New Contact";
             btnAddNewContact.UseVisualStyleBackColor = false;
             btnAddNewContact.Click += btnAddNewContact_Click;
             // 
             // button1
             // 
             button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button1.BackColor = Color.FromArgb(41, 128, 185);
+            button1.BackColor = Color.FromArgb(55, 78, 105);
             button1.Cursor = Cursors.Hand;
-            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatAppearance.BorderColor = Color.FromArgb(115, 135, 158);
+            button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(70, 95, 125);
             button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
+            button1.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             button1.ForeColor = Color.White;
-            button1.Location = new Point(823, 26);
-            button1.Margin = new Padding(4);
+            button1.Location = new Point(1109, 39);
+            button1.Margin = new Padding(3, 4, 3, 4);
             button1.Name = "button1";
-            button1.Size = new Size(180, 48);
-            button1.TabIndex = 6;
-            button1.Text = "+ Add New Contact";
+            button1.Size = new Size(109, 56);
+            button1.TabIndex = 3;
+            button1.Text = "Refresh";
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
-            // pnlHeader
+            // lblSubtitle
             // 
-            pnlHeader.BackColor = Color.FromArgb(41, 65, 92);
-            pnlHeader.Controls.Add(lblTitle);
-            pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1325, 88);
-            pnlHeader.TabIndex = 3;
+            lblSubtitle.AutoSize = true;
+            lblSubtitle.Font = new Font("Segoe UI", 9.5F);
+            lblSubtitle.ForeColor = Color.FromArgb(210, 220, 232);
+            lblSubtitle.Location = new Point(37, 83);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(332, 21);
+            lblSubtitle.TabIndex = 1;
+            lblSubtitle.Text = "View, search and manage your contact records";
             // 
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 19.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
             lblTitle.ForeColor = Color.White;
-            lblTitle.Location = new Point(427, 24);
+            lblTitle.Location = new Point(31, 23);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(219, 45);
+            lblTitle.Size = new Size(393, 47);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "List Contacts";
+            lblTitle.Text = "Contacts Management";
+            // 
+            // pnlSearch
+            // 
+            pnlSearch.BackColor = Color.FromArgb(245, 247, 250);
+            pnlSearch.Controls.Add(textBox3);
+            pnlSearch.Controls.Add(lblSearchEmail);
+            pnlSearch.Controls.Add(textBox2);
+            pnlSearch.Controls.Add(lblSearchPhone);
+            pnlSearch.Controls.Add(textBox1);
+            pnlSearch.Controls.Add(lblSearchName);
+            pnlSearch.Dock = DockStyle.Top;
+            pnlSearch.Location = new Point(0, 140);
+            pnlSearch.Margin = new Padding(3, 4, 3, 4);
+            pnlSearch.Name = "pnlSearch";
+            pnlSearch.Padding = new Padding(29, 24, 29, 24);
+            pnlSearch.Size = new Size(1514, 140);
+            pnlSearch.TabIndex = 1;
+            // 
+            // textBox3
+            // 
+            textBox3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            textBox3.BorderStyle = BorderStyle.FixedSingle;
+            textBox3.Font = new Font("Segoe UI", 10F);
+            textBox3.Location = new Point(931, 53);
+            textBox3.Margin = new Padding(3, 4, 3, 4);
+            textBox3.Name = "textBox3";
+            textBox3.PlaceholderText = "Search by email...";
+            textBox3.Size = new Size(548, 30);
+            textBox3.TabIndex = 5;
+            // 
+            // lblSearchEmail
+            // 
+            lblSearchEmail.AutoSize = true;
+            lblSearchEmail.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblSearchEmail.ForeColor = Color.FromArgb(55, 65, 81);
+            lblSearchEmail.Location = new Point(928, 20);
+            lblSearchEmail.Name = "lblSearchEmail";
+            lblSearchEmail.Size = new Size(53, 21);
+            lblSearchEmail.TabIndex = 4;
+            lblSearchEmail.Text = "Email";
+            // 
+            // textBox2
+            // 
+            textBox2.BorderStyle = BorderStyle.FixedSingle;
+            textBox2.Font = new Font("Segoe UI", 10F);
+            textBox2.Location = new Point(483, 53);
+            textBox2.Margin = new Padding(3, 4, 3, 4);
+            textBox2.Name = "textBox2";
+            textBox2.PlaceholderText = "Search by phone...";
+            textBox2.Size = new Size(400, 30);
+            textBox2.TabIndex = 3;
+            // 
+            // lblSearchPhone
+            // 
+            lblSearchPhone.AutoSize = true;
+            lblSearchPhone.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblSearchPhone.ForeColor = Color.FromArgb(55, 65, 81);
+            lblSearchPhone.Location = new Point(480, 20);
+            lblSearchPhone.Name = "lblSearchPhone";
+            lblSearchPhone.Size = new Size(59, 21);
+            lblSearchPhone.TabIndex = 2;
+            lblSearchPhone.Text = "Phone";
+            // 
+            // textBox1
+            // 
+            textBox1.BorderStyle = BorderStyle.FixedSingle;
+            textBox1.Font = new Font("Segoe UI", 10F);
+            textBox1.Location = new Point(35, 53);
+            textBox1.Margin = new Padding(3, 4, 3, 4);
+            textBox1.Name = "textBox1";
+            textBox1.PlaceholderText = "Search by name...";
+            textBox1.Size = new Size(400, 30);
+            textBox1.TabIndex = 1;
+            // 
+            // lblSearchName
+            // 
+            lblSearchName.AutoSize = true;
+            lblSearchName.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblSearchName.ForeColor = Color.FromArgb(55, 65, 81);
+            lblSearchName.Location = new Point(32, 20);
+            lblSearchName.Name = "lblSearchName";
+            lblSearchName.Size = new Size(56, 21);
+            lblSearchName.TabIndex = 0;
+            lblSearchName.Text = "Name";
             // 
             // dgvAllContacts
             // 
             dgvAllContacts.AllowUserToAddRows = false;
             dgvAllContacts.AllowUserToDeleteRows = false;
-            dgvAllContacts.AllowUserToOrderColumns = true;
             dgvAllContacts.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(247, 249, 251);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
             dgvAllContacts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvAllContacts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAllContacts.BackgroundColor = Color.White;
             dgvAllContacts.BorderStyle = BorderStyle.None;
-            dgvAllContacts.CausesValidation = false;
             dgvAllContacts.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvAllContacts.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(41, 65, 92);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.Padding = new Padding(4);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(41, 65, 92);
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(239, 243, 248);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(41, 65, 92);
+            dataGridViewCellStyle2.Padding = new Padding(7, 0, 7, 0);
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvAllContacts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dgvAllContacts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAllContacts.ColumnHeadersHeight = 45;
+            dgvAllContacts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvAllContacts.ContextMenuStrip = contextMenuStrip1;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.5F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.Padding = new Padding(2);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(214, 233, 248);
-            dataGridViewCellStyle3.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(45, 55, 72);
+            dataGridViewCellStyle3.Padding = new Padding(7, 0, 7, 0);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(30, 64, 110);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dgvAllContacts.DefaultCellStyle = dataGridViewCellStyle3;
-            dgvAllContacts.EditMode = DataGridViewEditMode.EditProgrammatically;
+            dgvAllContacts.Dock = DockStyle.Fill;
             dgvAllContacts.EnableHeadersVisualStyles = false;
-            dgvAllContacts.Font = new Font("Segoe UI", 9.5F);
-            dgvAllContacts.GridColor = Color.FromArgb(230, 230, 230);
-            dgvAllContacts.Location = new Point(24, 227);
-            dgvAllContacts.Margin = new Padding(4);
+            dgvAllContacts.GridColor = Color.FromArgb(232, 236, 241);
+            dgvAllContacts.Location = new Point(0, 280);
+            dgvAllContacts.Margin = new Padding(3, 4, 3, 4);
+            dgvAllContacts.MultiSelect = false;
             dgvAllContacts.Name = "dgvAllContacts";
             dgvAllContacts.ReadOnly = true;
             dgvAllContacts.RowHeadersVisible = false;
             dgvAllContacts.RowHeadersWidth = 51;
-            dgvAllContacts.RowTemplate.Height = 32;
+            dgvAllContacts.RowTemplate.Height = 38;
             dgvAllContacts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAllContacts.Size = new Size(1217, 325);
-            dgvAllContacts.TabIndex = 0;
-            dgvAllContacts.CellClick += dgvAllContacts_CellClick;
+            dgvAllContacts.Size = new Size(1514, 566);
+            dgvAllContacts.TabIndex = 2;
             // 
             // contextMenuStrip1
             // 
-            contextMenuStrip1.Font = new Font("Segoe UI", 9.5F);
             contextMenuStrip1.ImageScalingSize = new Size(20, 20);
             contextMenuStrip1.Items.AddRange(new ToolStripItem[] { editToolStripMenuItem, deleteToolStripMenuItem });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(125, 56);
+            contextMenuStrip1.Size = new Size(123, 52);
             // 
             // editToolStripMenuItem
             // 
             editToolStripMenuItem.Name = "editToolStripMenuItem";
-            editToolStripMenuItem.Size = new Size(124, 26);
+            editToolStripMenuItem.Size = new Size(122, 24);
             editToolStripMenuItem.Text = "Edit";
             editToolStripMenuItem.Click += editToolStripMenuItem_Click;
             // 
             // deleteToolStripMenuItem
             // 
             deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            deleteToolStripMenuItem.Size = new Size(124, 26);
+            deleteToolStripMenuItem.Size = new Size(122, 24);
             deleteToolStripMenuItem.Text = "Delete";
             deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
             // 
@@ -191,126 +278,53 @@
             contextMenuStrip2.Name = "contextMenuStrip2";
             contextMenuStrip2.Size = new Size(61, 4);
             // 
-            // textBox3
-            // 
-            textBox3.BorderStyle = BorderStyle.FixedSingle;
-            textBox3.Font = new Font("Segoe UI", 9.5F);
-            textBox3.Location = new Point(536, 38);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(220, 29);
-            textBox3.TabIndex = 5;
-            // 
-            // lblSearchEmail
-            // 
-            lblSearchEmail.AutoSize = true;
-            lblSearchEmail.Font = new Font("Segoe UI", 9F);
-            lblSearchEmail.ForeColor = Color.FromArgb(64, 64, 64);
-            lblSearchEmail.Location = new Point(536, 18);
-            lblSearchEmail.Name = "lblSearchEmail";
-            lblSearchEmail.Size = new Size(46, 20);
-            lblSearchEmail.TabIndex = 5;
-            lblSearchEmail.Text = "Email";
-            // 
-            // textBox2
-            // 
-            textBox2.BorderStyle = BorderStyle.FixedSingle;
-            textBox2.Font = new Font("Segoe UI", 9.5F);
-            textBox2.Location = new Point(280, 38);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(220, 29);
-            textBox2.TabIndex = 4;
-            // 
-            // lblSearchPhone
-            // 
-            lblSearchPhone.AutoSize = true;
-            lblSearchPhone.Font = new Font("Segoe UI", 9F);
-            lblSearchPhone.ForeColor = Color.FromArgb(64, 64, 64);
-            lblSearchPhone.Location = new Point(280, 18);
-            lblSearchPhone.Name = "lblSearchPhone";
-            lblSearchPhone.Size = new Size(50, 20);
-            lblSearchPhone.TabIndex = 3;
-            lblSearchPhone.Text = "Phone";
-            // 
-            // textBox1
-            // 
-            textBox1.BorderStyle = BorderStyle.FixedSingle;
-            textBox1.Font = new Font("Segoe UI", 9.5F);
-            textBox1.Location = new Point(24, 38);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(220, 29);
-            textBox1.TabIndex = 2;
-            // 
-            // lblSearchName
-            // 
-            lblSearchName.AutoSize = true;
-            lblSearchName.Font = new Font("Segoe UI", 9F);
-            lblSearchName.ForeColor = Color.FromArgb(64, 64, 64);
-            lblSearchName.Location = new Point(24, 18);
-            lblSearchName.Name = "lblSearchName";
-            lblSearchName.Size = new Size(49, 20);
-            lblSearchName.TabIndex = 0;
-            lblSearchName.Text = "Name";
-            // 
-            // pnlSearch
-            // 
-            pnlSearch.BackColor = Color.WhiteSmoke;
-            pnlSearch.Controls.Add(button1);
-            pnlSearch.Controls.Add(lblSearchName);
-            pnlSearch.Controls.Add(textBox1);
-            pnlSearch.Controls.Add(lblSearchPhone);
-            pnlSearch.Controls.Add(textBox2);
-            pnlSearch.Controls.Add(lblSearchEmail);
-            pnlSearch.Controls.Add(textBox3);
-            pnlSearch.Controls.Add(btnAddNewContact);
-            pnlSearch.Dock = DockStyle.Top;
-            pnlSearch.Location = new Point(0, 88);
-            pnlSearch.Name = "pnlSearch";
-            pnlSearch.Padding = new Padding(20, 12, 20, 12);
-            pnlSearch.Size = new Size(1325, 108);
-            pnlSearch.TabIndex = 4;
-            // 
             // frmListContacts
             // 
-            AutoScaleDimensions = new SizeF(9F, 21F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
-            ClientSize = new Size(1325, 646);
+            BackColor = Color.FromArgb(248, 250, 252);
+            ClientSize = new Size(1514, 846);
             Controls.Add(dgvAllContacts);
             Controls.Add(pnlSearch);
             Controls.Add(pnlHeader);
-            Font = new Font("Segoe UI", 9.5F);
-            Margin = new Padding(4);
-            MinimumSize = new Size(900, 500);
+            Font = new Font("Segoe UI", 9F);
+            Margin = new Padding(3, 4, 3, 4);
+            MinimumSize = new Size(1140, 784);
             Name = "frmListContacts";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "frmListContacts";
+            Text = "Contacts";
             Load += frmListContacts_Load;
             Shown += frmListContacts_Shown;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvAllContacts).EndInit();
-            contextMenuStrip1.ResumeLayout(false);
             pnlSearch.ResumeLayout(false);
             pnlSearch.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvAllContacts).EndInit();
+            contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
-
         }
 
         #endregion
 
-        private System.Windows.Forms.DataGridView dgvAllContacts;
-        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
-        private System.Windows.Forms.ContextMenuStrip contextMenuStrip2;
-        private System.Windows.Forms.Panel pnlHeader;
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Label lblSearchEmail;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Label lblSearchPhone;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Label lblSearchName;
-        private System.Windows.Forms.Panel pnlSearch;
+        private Panel pnlHeader;
+        private Label lblTitle;
+        private Label lblSubtitle;
+        private Button btnAddNewContact;
+        private Button button1;
+
+        private Panel pnlSearch;
+        private Label lblSearchName;
+        private TextBox textBox1;
+        private Label lblSearchPhone;
+        private TextBox textBox2;
+        private Label lblSearchEmail;
+        private TextBox textBox3;
+
+        private DataGridView dgvAllContacts;
+
+        private ContextMenuStrip contextMenuStrip1;
+        private ToolStripMenuItem editToolStripMenuItem;
+        private ToolStripMenuItem deleteToolStripMenuItem;
+        private ContextMenuStrip contextMenuStrip2;
     }
 }
