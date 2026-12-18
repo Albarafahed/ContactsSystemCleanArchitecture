@@ -3,6 +3,7 @@ using ContactsSystemApi.Services;
 using ContactsSystemApplication.Interfaces;
 using ContactsSystemInfrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -116,18 +117,55 @@ builder.Services.AddRateLimiter(options =>
             }));
 
     // Response when the limit is exceeded
+
     options.OnRejected = async (context, cancellationToken) =>
     {
-        context.HttpContext.Response.StatusCode =
-            StatusCodes.Status429TooManyRequests;
+        var response = context.HttpContext.Response;
 
-        await context.HttpContext.Response.WriteAsJsonAsync(
+        response.StatusCode = StatusCodes.Status429TooManyRequests;
+
+        if (context.Lease.TryGetMetadata(
+            MetadataName.RetryAfter,
+            out TimeSpan retryAfter))
+        {
+            var seconds = Math.Max(
+                1,
+                (int)Math.Ceiling(retryAfter.TotalSeconds));
+
+            response.Headers.RetryAfter = seconds.ToString(
+                System.Globalization.CultureInfo.InvariantCulture);
+
+            // Store the login block only.
+            var policy = context.HttpContext
+                .GetEndpoint()?
+                .Metadata
+                .GetMetadata<EnableRateLimitingAttribute>();
+
+            if (policy?.PolicyName == "LoginPolicy")
+            {
+                var ipAddress = context.HttpContext
+                    .Connection
+                    .RemoteIpAddress?
+                    .ToString();
+
+                if (!string.IsNullOrWhiteSpace(ipAddress))
+                {
+                    var store = context.HttpContext.RequestServices
+                        .GetRequiredService<LoginRateLimitStatusStore>();
+
+                    store.SetBlocked(ipAddress, retryAfter);
+                }
+            }
+        }
+
+        await response.WriteAsJsonAsync(
             new
             {
                 Message = "Too many requests. Please try again later."
             },
             cancellationToken);
     };
+
 });
 
 builder.Services.AddControllers();
@@ -179,6 +217,7 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton<LoginRateLimitStatusStore>();
 
 builder.Services.AddScoped<
     ICurrentUserService,

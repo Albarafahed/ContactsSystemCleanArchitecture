@@ -113,13 +113,25 @@ public sealed class AuditLogPagedResultDto
 }
 
 /// <summary>Thrown for any non-success response. <see cref="StatusCode"/> lets forms react to 403, 404 or 429.</summary>
-public sealed class ApiException(HttpStatusCode statusCode, string message) : Exception(message)
+public sealed class ApiException(
+    HttpStatusCode statusCode,
+    string message,
+    TimeSpan? retryAfter = null) : Exception(message)
 {
     public HttpStatusCode StatusCode { get; } = statusCode;
+
+    public TimeSpan? RetryAfter { get; } = retryAfter;
 }
+
 
 public sealed class AuthApiClient(HttpClient http, SessionStore session)
 {
+    public sealed class LoginRateLimitStatusDto
+    {
+        public bool IsBlocked { get; set; }
+
+        public int RetryAfterSeconds { get; set; }
+    }
     public async Task<UserDto> LoginAsync(string email, string password, CancellationToken ct = default)
     {
         using var response = await http.PostAsJsonAsync("api/Auth/Login",
@@ -171,6 +183,20 @@ public sealed class AuthApiClient(HttpClient http, SessionStore session)
         {
             // Server unreachable: nothing more we can do; the token expires on its own.
         }
+    }
+
+    public async Task<LoginRateLimitStatusDto>
+    GetLoginRateLimitStatusAsync(CancellationToken ct = default)
+    {
+        using var response = await http.GetAsync(
+            "api/Auth/LoginRateLimitStatus",
+            ct);
+
+        await ApiErrors.EnsureSuccessAsync(response, ct);
+
+        return await response.Content
+            .ReadFromJsonAsync<LoginRateLimitStatusDto>(ct)
+            ?? new LoginRateLimitStatusDto();
     }
 }
 
@@ -225,23 +251,51 @@ public sealed class CountriesApiClient(HttpClient http)
 
 internal static class ApiErrors
 {
-    /// <summary>
-    /// Throws <see cref="ApiException"/> with the server's message. Handles three body shapes:
-    /// ProblemDetails ("detail"/"title"), a JSON object with "message"/"Message", and a bare
-    /// JSON or plain-text string such as BadRequest("...") or NotFound("...").
-    /// </summary>
-    public static async Task EnsureSuccessAsync(HttpResponseMessage response, CancellationToken ct)
+    public static async Task EnsureSuccessAsync(
+        HttpResponseMessage response,
+        CancellationToken ct)
     {
-        if (response.IsSuccessStatusCode) return;
+        if (response.IsSuccessStatusCode)
+            return;
 
         var body = await response.Content.ReadAsStringAsync(ct);
-        throw new ApiException(response.StatusCode, ExtractMessage(body, response));
+
+        var retryAfter = GetRetryAfter(response);
+
+        throw new ApiException(
+            response.StatusCode,
+            ExtractMessage(body, response),
+            retryAfter);
     }
 
-    private static string ExtractMessage(string body, HttpResponseMessage response)
+    private static TimeSpan? GetRetryAfter(HttpResponseMessage response)
     {
-        var fallback = $"Request failed ({(int)response.StatusCode} {response.ReasonPhrase}).";
-        if (string.IsNullOrWhiteSpace(body)) return fallback;
+        var retryAfter = response.Headers.RetryAfter;
+
+        if (retryAfter?.Delta is TimeSpan delta)
+            return delta > TimeSpan.Zero ? delta : TimeSpan.Zero;
+
+        if (retryAfter?.Date is DateTimeOffset date)
+        {
+            var remaining = date - DateTimeOffset.UtcNow;
+
+            return remaining > TimeSpan.Zero
+                ? remaining
+                : TimeSpan.Zero;
+        }
+
+        return null;
+    }
+
+    private static string ExtractMessage(
+        string body,
+        HttpResponseMessage response)
+    {
+        var fallback =
+            $"Request failed ({(int)response.StatusCode} {response.ReasonPhrase}).";
+
+        if (string.IsNullOrWhiteSpace(body))
+            return fallback;
 
         try
         {
@@ -253,7 +307,14 @@ internal static class ApiErrors
 
             if (root.ValueKind == JsonValueKind.Object)
             {
-                foreach (var key in new[] { "detail", "title", "message", "Message" })
+                foreach (var key in new[]
+                {
+                    "detail",
+                    "title",
+                    "message",
+                    "Message",
+                    "error"
+                })
                 {
                     if (root.TryGetProperty(key, out var value)
                         && value.ValueKind == JsonValueKind.String
@@ -268,9 +329,11 @@ internal static class ApiErrors
         }
         catch (JsonException)
         {
-            // Plain text body.
             var text = body.Trim();
-            return text.Length is > 0 and <= 300 ? text : fallback;
+
+            return text.Length is > 0 and <= 300
+                ? text
+                : fallback;
         }
     }
 }

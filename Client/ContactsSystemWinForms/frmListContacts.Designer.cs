@@ -220,8 +220,8 @@ namespace ContactsSystemWinForms
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             dataGridViewCellStyle2.ForeColor = Color.FromArgb(41, 65, 92);
             dataGridViewCellStyle2.Padding = new Padding(7, 0, 7, 0);
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(239, 243, 248);
+            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(41, 65, 92);
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvAllContacts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAllContacts.ColumnHeadersHeight = 45;

@@ -1,6 +1,7 @@
 ﻿
 using ContactsSystemApplication.Interfaces;
 using ContactsSystemApplication.Requests;
+using ContactsSystemApi.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
@@ -8,8 +9,37 @@ namespace ContactsSystemApi.Controllers;
 
 [Route("api/Auth")]
 [ApiController]
-public class AuthController(IAuthService authService) : ControllerBase
+public class AuthController(
+    IAuthService authService,
+    LoginRateLimitStatusStore loginRateLimitStatusStore) : ControllerBase
 {
+    [HttpGet("LoginRateLimitStatus")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public IActionResult GetLoginRateLimitStatus()
+    {
+        Response.Headers.CacheControl = "no-store";
+
+        var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
+
+        if (string.IsNullOrWhiteSpace(ipAddress))
+        {
+            return Ok(new LoginRateLimitStatusResponse(false, 0));
+        }
+
+        var remaining = loginRateLimitStatusStore.GetRemaining(ipAddress);
+
+        if (remaining is null)
+        {
+            return Ok(new LoginRateLimitStatusResponse(false, 0));
+        }
+
+        var seconds = Math.Max(
+            1,
+            (int)Math.Ceiling(remaining.Value.TotalSeconds));
+
+        return Ok(new LoginRateLimitStatusResponse(true, seconds));
+    }
+
     [EnableRateLimiting("RegisterPolicy")]
     [HttpPost("Register")]
     [ProducesResponseType(StatusCodes.Status201Created)]
@@ -23,9 +53,7 @@ public class AuthController(IAuthService authService) : ControllerBase
             request,
             cancellationToken);
 
-        return StatusCode(
-            StatusCodes.Status201Created,
-            result);
+        return StatusCode(StatusCodes.Status201Created, result);
     }
 
     [EnableRateLimiting("LoginPolicy")]
@@ -43,7 +71,6 @@ public class AuthController(IAuthService authService) : ControllerBase
 
         return Ok(result);
     }
-
 
     [EnableRateLimiting("RefreshPolicy")]
     [HttpPost("Refresh")]
@@ -77,3 +104,7 @@ public class AuthController(IAuthService authService) : ControllerBase
         return NoContent();
     }
 }
+
+public sealed record LoginRateLimitStatusResponse(
+    bool IsBlocked,
+    int RetryAfterSeconds);

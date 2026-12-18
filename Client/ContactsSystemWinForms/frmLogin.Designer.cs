@@ -17,6 +17,7 @@ partial class frmLogin
     private Label lblEmail;
     private Label lblPassword;
     private Label lblError;
+    private Label lblCountdown;
     private Label lblCopyright;
 
     private TextBox txtEmail;
@@ -28,7 +29,9 @@ partial class frmLogin
     protected override void Dispose(bool disposing)
     {
         if (disposing)
+        {
             components?.Dispose();
+        }
 
         base.Dispose(disposing);
     }
@@ -42,6 +45,7 @@ partial class frmLogin
         lblPassword = new Label();
         txtPassword = new TextBox();
         lblError = new Label();
+        lblCountdown = new Label();
         pnlFooter = new Panel();
         btnLogin = new Button();
         btnCancel = new Button();
@@ -49,41 +53,40 @@ partial class frmLogin
         lblTitle = new Label();
         lblSubtitle = new Label();
         lblCopyright = new Label();
+
         pnlMain.SuspendLayout();
         pnlContent.SuspendLayout();
         pnlFooter.SuspendLayout();
         pnlHeader.SuspendLayout();
         SuspendLayout();
-        // 
+
         // pnlMain
-        // 
         pnlMain.BackColor = Color.White;
         pnlMain.BorderStyle = BorderStyle.FixedSingle;
         pnlMain.Controls.Add(pnlContent);
         pnlMain.Controls.Add(pnlFooter);
         pnlMain.Controls.Add(pnlHeader);
-        pnlMain.Location = new Point(40, 35);
+        pnlMain.Location = new Point(31, 25);
         pnlMain.Name = "pnlMain";
-        pnlMain.Size = new Size(400, 370);
+        pnlMain.Size = new Size(400, 416);
         pnlMain.TabIndex = 0;
-        // 
+
         // pnlContent
-        // 
         pnlContent.BackColor = Color.White;
         pnlContent.Controls.Add(lblEmail);
         pnlContent.Controls.Add(txtEmail);
         pnlContent.Controls.Add(lblPassword);
         pnlContent.Controls.Add(txtPassword);
         pnlContent.Controls.Add(lblError);
+        pnlContent.Controls.Add(lblCountdown);
         pnlContent.Dock = DockStyle.Fill;
         pnlContent.Location = new Point(0, 112);
         pnlContent.Name = "pnlContent";
         pnlContent.Padding = new Padding(28, 8, 28, 8);
-        pnlContent.Size = new Size(398, 162);
+        pnlContent.Size = new Size(398, 210);
         pnlContent.TabIndex = 0;
-        // 
+
         // lblEmail
-        // 
         lblEmail.AutoSize = true;
         lblEmail.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
         lblEmail.ForeColor = Color.FromArgb(51, 65, 85);
@@ -92,9 +95,8 @@ partial class frmLogin
         lblEmail.Size = new Size(104, 20);
         lblEmail.TabIndex = 0;
         lblEmail.Text = "Email Address";
-        // 
+
         // txtEmail
-        // 
         txtEmail.BorderStyle = BorderStyle.FixedSingle;
         txtEmail.Font = new Font("Segoe UI", 10F);
         txtEmail.Location = new Point(28, 38);
@@ -102,9 +104,8 @@ partial class frmLogin
         txtEmail.Name = "txtEmail";
         txtEmail.Size = new Size(342, 30);
         txtEmail.TabIndex = 0;
-        // 
+
         // lblPassword
-        // 
         lblPassword.AutoSize = true;
         lblPassword.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
         lblPassword.ForeColor = Color.FromArgb(51, 65, 85);
@@ -113,9 +114,8 @@ partial class frmLogin
         lblPassword.Size = new Size(73, 20);
         lblPassword.TabIndex = 1;
         lblPassword.Text = "Password";
-        // 
+
         // txtPassword
-        // 
         txtPassword.BorderStyle = BorderStyle.FixedSingle;
         txtPassword.Font = new Font("Segoe UI", 10F);
         txtPassword.Location = new Point(28, 115);
@@ -124,31 +124,37 @@ partial class frmLogin
         txtPassword.Size = new Size(342, 30);
         txtPassword.TabIndex = 1;
         txtPassword.UseSystemPasswordChar = true;
-        // 
+
         // lblError
-        // 
         lblError.Font = new Font("Segoe UI", 8.5F);
         lblError.ForeColor = Color.FromArgb(185, 28, 28);
-        lblError.Location = new Point(28, 158);
+        lblError.Location = new Point(28, 151);
         lblError.Name = "lblError";
-        lblError.Size = new Size(342, 35);
+        lblError.Size = new Size(342, 32);
         lblError.TabIndex = 2;
         lblError.TextAlign = ContentAlignment.MiddleLeft;
-        // 
+
+        // lblCountdown
+        lblCountdown.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        lblCountdown.ForeColor = Color.FromArgb(37, 99, 235);
+        lblCountdown.Location = new Point(28, 181);
+        lblCountdown.Name = "lblCountdown";
+        lblCountdown.Size = new Size(342, 24);
+        lblCountdown.TabIndex = 3;
+        lblCountdown.TextAlign = ContentAlignment.MiddleLeft;
+
         // pnlFooter
-        // 
         pnlFooter.BackColor = Color.White;
         pnlFooter.Controls.Add(btnLogin);
         pnlFooter.Controls.Add(btnCancel);
         pnlFooter.Dock = DockStyle.Bottom;
-        pnlFooter.Location = new Point(0, 274);
+        pnlFooter.Location = new Point(0, 322);
         pnlFooter.Name = "pnlFooter";
         pnlFooter.Padding = new Padding(28, 8, 28, 12);
-        pnlFooter.Size = new Size(398, 94);
+        pnlFooter.Size = new Size(398, 92);
         pnlFooter.TabIndex = 1;
-        // 
+
         // btnLogin
-        // 
         btnLogin.BackColor = Color.FromArgb(37, 99, 235);
         btnLogin.Cursor = Cursors.Hand;
         btnLogin.FlatAppearance.BorderSize = 0;
@@ -162,9 +168,8 @@ partial class frmLogin
         btnLogin.Text = "Sign In";
         btnLogin.UseVisualStyleBackColor = false;
         btnLogin.Click += btnLogin_Click;
-        // 
+
         // btnCancel
-        // 
         btnCancel.BackColor = Color.White;
         btnCancel.Cursor = Cursors.Hand;
         btnCancel.DialogResult = DialogResult.Cancel;
@@ -172,15 +177,14 @@ partial class frmLogin
         btnCancel.FlatStyle = FlatStyle.Flat;
         btnCancel.Font = new Font("Segoe UI", 8.5F);
         btnCancel.ForeColor = Color.FromArgb(100, 116, 139);
-        btnCancel.Location = new Point(28, 56);
+        btnCancel.Location = new Point(28, 54);
         btnCancel.Name = "btnCancel";
         btnCancel.Size = new Size(342, 28);
         btnCancel.TabIndex = 3;
         btnCancel.Text = "Cancel";
         btnCancel.UseVisualStyleBackColor = false;
-        // 
+
         // pnlHeader
-        // 
         pnlHeader.BackColor = Color.White;
         pnlHeader.Controls.Add(lblTitle);
         pnlHeader.Controls.Add(lblSubtitle);
@@ -190,9 +194,8 @@ partial class frmLogin
         pnlHeader.Padding = new Padding(28, 18, 20, 10);
         pnlHeader.Size = new Size(398, 112);
         pnlHeader.TabIndex = 2;
-        // 
+
         // lblTitle
-        // 
         lblTitle.AutoSize = true;
         lblTitle.Font = new Font("Segoe UI Semibold", 21F, FontStyle.Bold);
         lblTitle.ForeColor = Color.FromArgb(30, 41, 59);
@@ -201,9 +204,8 @@ partial class frmLogin
         lblTitle.Size = new Size(282, 47);
         lblTitle.TabIndex = 0;
         lblTitle.Text = "Contacts System";
-        // 
+
         // lblSubtitle
-        // 
         lblSubtitle.AutoSize = true;
         lblSubtitle.Font = new Font("Segoe UI", 9.5F);
         lblSubtitle.ForeColor = Color.FromArgb(120, 130, 145);
@@ -212,38 +214,37 @@ partial class frmLogin
         lblSubtitle.Size = new Size(218, 21);
         lblSubtitle.TabIndex = 1;
         lblSubtitle.Text = "Sign in to access your account";
-        // 
+
         // lblCopyright
-        // 
         lblCopyright.AutoSize = true;
         lblCopyright.Font = new Font("Segoe UI", 8F);
         lblCopyright.ForeColor = Color.FromArgb(148, 163, 184);
-        lblCopyright.Location = new Point(143, 421);
+        lblCopyright.Location = new Point(133, 455);
         lblCopyright.Name = "lblCopyright";
         lblCopyright.Size = new Size(197, 19);
         lblCopyright.TabIndex = 1;
         lblCopyright.Text = "Contacts Management System";
-        // 
+
         // frmLogin
-        // 
         AcceptButton = btnLogin;
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.FromArgb(244, 246, 250);
         CancelButton = btnCancel;
-        ClientSize = new Size(462, 452);
+        ClientSize = new Size(462, 492);
         Controls.Add(pnlMain);
         Controls.Add(lblCopyright);
         Font = new Font("Segoe UI", 9F);
         ForeColor = Color.FromArgb(51, 65, 85);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
-        MaximumSize = new Size(480, 499);
+        MaximumSize = new Size(480, 531);
         MinimizeBox = false;
-        MinimumSize = new Size(480, 499);
+        MinimumSize = new Size(480, 531);
         Name = "frmLogin";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Sign In - Contacts System";
+
         pnlMain.ResumeLayout(false);
         pnlContent.ResumeLayout(false);
         pnlContent.PerformLayout();
