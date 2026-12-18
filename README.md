@@ -1,8 +1,46 @@
 # Contacts Management System
 
-A secure Contacts Management RESTful API built with **C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, and SQL Server**, following **Clean Architecture** principles.
+A secure **Contacts Management RESTful API** built with **C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, and Microsoft SQL Server**, following **Clean Architecture** principles.
 
-The project focuses on building a maintainable backend application with clear separation of concerns, domain-driven business rules, secure authentication and authorization, controlled data access, and activity auditing.
+This project demonstrates practical backend development concepts, including secure authentication, role-based authorization, ownership-based access control, transaction management, and activity auditing.
+
+The application is designed with maintainability, separation of concerns, and secure data access in mind.
+
+---
+
+## Screenshots
+
+The following screenshots demonstrate the application's user interface and API documentation.
+
+### Login
+
+![Login Screen](docs/images/login.png)
+
+### Contacts Management
+
+![Contacts List](docs/images/contacts-list.png)
+
+### Add Update Contact
+
+![Add Update Contact](docs/images/add-contact.png)
+
+### Mange User
+
+![Mange User](docs/images/mange-user.png)
+
+### Register
+
+![Contact Details](docs/images/Register.png)
+
+### Audit Logs
+
+![Audit Logs](docs/images/audit-logs.png)
+
+### API Documentation
+
+![Swagger API Documentation](docs/images/swagger.png)
+
+
 
 ---
 
@@ -11,11 +49,11 @@ The project focuses on building a maintainable backend application with clear se
 ### Contact Management
 - Retrieve all accessible contacts.
 - Retrieve a contact by ID.
-- Create contacts.
+- Create new contacts.
 - Update existing contacts.
 - Delete contacts.
 - Associate contacts with countries.
-- Enforce contact ownership.
+- Enforce ownership-based data access.
 
 ### Country Management
 - Retrieve country information.
@@ -45,13 +83,15 @@ The project focuses on building a maintainable backend application with clear se
 - Record authentication events.
 - Record contact management activities.
 - Track the user responsible for an operation.
-- Record the affected entity and its identifier.
+- Record affected entities and their identifiers.
 - Store operation outcomes and UTC timestamps.
 - Associate audit events with Trace IDs when available.
 - Admin-only Audit Logs API.
 - Pagination and filtering for audit records.
 
-### Audit Logs API
+---
+
+## Audit Logs API
 
 Administrators can retrieve audit records through:
 
@@ -61,17 +101,19 @@ Supported query parameters:
 
 | Parameter | Description |
 |---|---|
-| userId | Filter by user ID |
-| action | Filter by operation |
-| entityName | Filter by entity |
-| fromUtc | Start date in UTC |
-| toUtc | End date in UTC |
-| pageNumber | Page number |
-| pageSize | Number of records per page |
+| `userId` | Filter by user ID |
+| `action` | Filter by operation |
+| `entityName` | Filter by entity |
+| `fromUtc` | Start date in UTC |
+| `toUtc` | End date in UTC |
+| `pageNumber` | Page number |
+| `pageSize` | Number of records per page |
 
 Example:
 
-`GET /api/AuditLogs?userId=1&entityName=Contact&action=Update&pageNumber=1&pageSize=10`
+```http
+GET /api/AuditLogs?userId=1&entityName=Contact&action=Update&pageNumber=1&pageSize=10
+```
 
 Access is restricted to users with the Admin role.
 
@@ -91,23 +133,23 @@ Access is restricted to users with the Admin role.
 | Transactions | Unit of Work |
 | Authentication | JWT Bearer |
 | Authorization | RBAC & Ownership-Based |
-| Security | Password Hashing, Rate Limiting |
+| Security | Password Hashing & Rate Limiting |
 | Logging | Audit Logging |
 | Querying | LINQ |
 | API Documentation | Swagger / OpenAPI |
-| IDE | Visual Studio 2022 |
+| IDE | Visual Studio |
 | Version Control | Git & GitHub |
 
 ---
 
 ## Architecture
 
-The solution follows Clean Architecture with four main projects.
+The solution follows Clean Architecture and is organized into four main projects.
 
 ```text
 ContactsSystemCleanArch
 │
-├── ContactSystemApi
+├── ContactsSystemApi
 │   ├── Controllers
 │   ├── Middleware
 │   ├── Services
@@ -164,13 +206,15 @@ ContactsSystemCleanArch
 
 ### Dependency Direction
 
+The Domain layer contains the core business entities and rules.
+
 The Application layer depends on Domain abstractions and entities. Infrastructure implements Application interfaces, while the API acts as the application's entry point and composes dependencies through Dependency Injection.
 
 ---
 
 ## Security Architecture
 
-The project implements security through the following layers:
+The project implements security through multiple layers:
 
 | Layer | Security Mechanism |
 |---|---|
@@ -196,7 +240,7 @@ Contact ownership is assigned using the authenticated user's identity.
 - Passwords are stored using password hashing.
 - Access tokens are used for authenticated API requests.
 - Refresh tokens support session renewal.
-- Refresh tokens are stored securely as hashes.
+- Refresh tokens are stored as hashes.
 - Revoked or expired refresh tokens cannot be used to renew sessions.
 
 ---
@@ -209,14 +253,14 @@ Each record contains:
 
 | Field | Description |
 |---|---|
-| AuditLogId | Unique audit record identifier |
-| UserId | User responsible for the event, when available |
-| Action | Operation performed |
-| EntityName | Entity affected |
-| EntityId | Identifier of the affected entity |
-| Outcome | Operation result |
-| TimestampUtc | UTC event timestamp |
-| TraceId | Request correlation identifier, when available |
+| `AuditLogId` | Unique audit record identifier |
+| `UserId` | User responsible for the event, when available |
+| `Action` | Operation performed |
+| `EntityName` | Entity affected |
+| `EntityId` | Identifier of the affected entity |
+| `Outcome` | Operation result |
+| `TimestampUtc` | UTC event timestamp |
+| `TraceId` | Request correlation identifier, when available |
 
 Audit logging supports monitoring authentication events and contact management operations.
 
@@ -226,7 +270,7 @@ Audit records are exposed through an administrator-restricted API endpoint.
 
 ## Database
 
-The application uses Microsoft SQL Server with Entity Framework Core.
+The application uses **Microsoft SQL Server** with **Entity Framework Core**.
 
 Main entities include:
 
@@ -245,7 +289,7 @@ Entity configurations are maintained separately from domain entities.
 ## Data Access & Design Patterns
 
 ### Repository Pattern
-Encapsulates database operations behind interfaces.
+Encapsulates database operations behind interfaces, separating data access from application logic.
 
 ### Unit of Work
 Coordinates operations that require database transactions.
@@ -260,7 +304,7 @@ Transfers data across application boundaries without exposing domain entities di
 Uses asynchronous database and application operations.
 
 ### EF Core Change Tracking
-Tracks modifications to entities and persists changes through `SaveChangesAsync`.
+Tracks entity modifications and persists changes through `SaveChangesAsync`.
 
 ### Separation of Concerns
 Keeps domain rules, application logic, infrastructure, and API responsibilities separate.
@@ -320,7 +364,7 @@ Do not store production signing keys in source control.
 ### 6. Build and Run
 
 - Build the solution.
-- Set `ContactSystemApi` as the Startup Project.
+- Set `ContactsSystemApi` as the Startup Project.
 - Run the application.
 - Open Swagger to explore and test the API endpoints.
 
@@ -355,6 +399,9 @@ Important testing scenarios include:
 - Audit record generation.
 - Admin-only access to audit logs.
 - Pagination and filtering validation.
+- Rate-limit enforcement.
+
+Features should be considered complete only after implementation and appropriate testing.
 
 ---
 
@@ -371,8 +418,6 @@ Its main objectives are to demonstrate:
 - Database design and persistence.
 - Transaction management.
 - Audit logging and monitoring.
-
-Features should only be considered complete after implementation and appropriate testing.
 
 ---
 
@@ -409,8 +454,8 @@ Potential areas for further development:
 
 .NET Backend Developer
 
-- GitHub: https://github.com/Albarafahed
-- LinkedIn: https://www.linkedin.com/in/albara-csharp-developer/
+- GitHub: [Albarafahed](https://github.com/Albarafahed)
+- LinkedIn: [Albara Fahed Alharissy](https://www.linkedin.com/in/albara-csharp-developer/)
 
 ---
 
