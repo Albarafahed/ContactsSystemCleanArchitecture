@@ -1,28 +1,113 @@
-# Contacts Management System
+# 📇 Contacts Management System
 
-A secure Contacts Management RESTful API built with **C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, and SQL Server**, following **Clean Architecture** principles.
+<p align="center">
 
-The project focuses on building a maintainable backend application with clear separation of concerns, domain-driven business rules, secure authentication and authorization, controlled data access, and activity auditing.
+![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-Backend-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-Web_API-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Entity Framework Core](https://img.shields.io/badge/Entity_Framework_Core-ORM-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-Database-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
+![Clean Architecture](https://img.shields.io/badge/Clean_Architecture-Architecture-2C3E50?style=for-the-badge)
+
+</p>
+
+<p align="center">
+
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat&logo=github)](https://github.com/Albarafahed/ContactsSystemCleanArchitecture)
+
+</p>
+
+A secure **Contacts Management RESTful API** built with **C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, and Microsoft SQL Server**, following **Clean Architecture** principles.
+
+This project demonstrates practical backend development concepts, including secure authentication, role-based authorization, ownership-based access control, transaction management, and activity auditing.
+
+The application is designed with maintainability, separation of concerns, and secure data access in mind.
 
 ---
 
-## Key Features
+## 📑 Table of Contents
 
-### Contact Management
+- [Screenshots](#-screenshots)
+- [Key Features](#-key-features)
+- [Audit Logs API](#-audit-logs-api)
+- [Technology Stack](#-technology-stack)
+- [Architecture](#-architecture)
+- [Security Architecture](#-security-architecture)
+- [Logging and Auditing](#-logging--auditing)
+- [Database](#-database)
+- [Data Access and Design Patterns](#-data-access--design-patterns)
+- [Installation and Setup](#-installation--setup)
+- [API Documentation](#-api-documentation)
+- [Testing](#-testing)
+- [Current Project Scope](#-current-project-scope)
+- [Future Improvements](#-future-improvements)
+- [Author](#-author)
+- [License](#-license)
+
+---
+## 🎬 Project Demo
+
+Watch the project walkthrough demonstrating the Contacts Management System, including authentication, contact management, user management, audit logging, and API endpoints through Swagger.
+
+📹 [**View / Download the Project Demo**](https://github.com/Albarafahed/ContactsSystemCleanArchitecture/blob/master/ContactsSystem-Demo.mp4)
+## 📸 Screenshots
+
+The following screenshots demonstrate the application's user interface and API documentation.
+
+### 🔐 Authentication
+
+![Login Screen](docs/images/login.png)
+
+![Registration Screen](docs/images/Register.png)
+
+---
+
+### 📇 Contacts Management
+
+![Contacts List](docs/images/contacts-list.png)
+
+![Add and Update Contact](docs/images/add-contact.png)
+
+---
+
+### 👥 User Management
+
+![User Management](docs/images/mange-user.png)
+
+---
+
+### 📋 Audit Logs
+
+![Audit Logs](docs/images/audit-logs.png)
+
+---
+
+### 📖 API Documentation
+
+![Swagger API Documentation](docs/images/swagger.png)
+
+---
+
+## 🚀 Key Features
+
+### 📇 Contact Management
+
 - Retrieve all accessible contacts.
 - Retrieve a contact by ID.
-- Create contacts.
+- Create new contacts.
 - Update existing contacts.
 - Delete contacts.
 - Associate contacts with countries.
-- Enforce contact ownership.
+- Enforce ownership-based data access.
 
-### Country Management
+### 🌍 Country Management
+
 - Retrieve country information.
 - Associate contacts with countries.
 - Maintain contact-country relationships.
 
-### Authentication & Authorization
+### 🔐 Authentication and Authorization
+
 - JWT Bearer Authentication.
 - User registration and login.
 - Role-Based Access Control (RBAC).
@@ -32,7 +117,8 @@ The project focuses on building a maintainable backend application with clear se
 - Refresh token rotation and revocation.
 - Logout and session invalidation.
 
-### API Security
+### 🛡️ API Security
+
 - HTTPS configuration.
 - CORS configuration.
 - Rate Limiting.
@@ -41,43 +127,48 @@ The project focuses on building a maintainable backend application with clear se
 - Centralized exception handling.
 - Protection of user-owned contact data.
 
-### Logging & Auditing
+### 📋 Logging and Auditing
+
 - Record authentication events.
 - Record contact management activities.
 - Track the user responsible for an operation.
-- Record the affected entity and its identifier.
+- Record affected entities and their identifiers.
 - Store operation outcomes and UTC timestamps.
 - Associate audit events with Trace IDs when available.
 - Admin-only Audit Logs API.
 - Pagination and filtering for audit records.
 
-### Audit Logs API
+---
+
+## 📊 Audit Logs API
 
 Administrators can retrieve audit records through:
 
 `GET /api/AuditLogs`
 
-Supported query parameters:
+### Supported Query Parameters
 
 | Parameter | Description |
 |---|---|
-| userId | Filter by user ID |
-| action | Filter by operation |
-| entityName | Filter by entity |
-| fromUtc | Start date in UTC |
-| toUtc | End date in UTC |
-| pageNumber | Page number |
-| pageSize | Number of records per page |
+| `userId` | Filter by user ID |
+| `action` | Filter by operation |
+| `entityName` | Filter by entity |
+| `fromUtc` | Start date in UTC |
+| `toUtc` | End date in UTC |
+| `pageNumber` | Page number |
+| `pageSize` | Number of records per page |
 
-Example:
+### Example Request
 
-`GET /api/AuditLogs?userId=1&entityName=Contact&action=Update&pageNumber=1&pageSize=10`
+```http
+GET /api/AuditLogs?userId=1&entityName=Contact&action=Update&pageNumber=1&pageSize=10
+```
 
-Access is restricted to users with the Admin role.
+Access is restricted to users with the **Admin** role.
 
 ---
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 | Category | Technology |
 |---|---|
@@ -90,58 +181,60 @@ Access is restricted to users with the Admin role.
 | Data Access | Repository Pattern |
 | Transactions | Unit of Work |
 | Authentication | JWT Bearer |
-| Authorization | RBAC & Ownership-Based |
-| Security | Password Hashing, Rate Limiting |
+| Authorization | RBAC and Ownership-Based |
+| Security | Password Hashing and Rate Limiting |
 | Logging | Audit Logging |
 | Querying | LINQ |
 | API Documentation | Swagger / OpenAPI |
-| IDE | Visual Studio 2022 |
-| Version Control | Git & GitHub |
+| IDE | Visual Studio |
+| Version Control | Git and GitHub |
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
-The solution follows Clean Architecture with four main projects.
+The solution follows **Clean Architecture** and is organized into four main projects.
 
 ```text
-ContactsSystemCleanArch
+ContactsSystemCleanArch/
 │
-├── ContactSystemApi
-│   ├── Controllers
-│   ├── Middleware
-│   ├── Services
+├── ContactsSystemApi/
+│   ├── Controllers/
+│   ├── Middleware/
+│   ├── Services/
 │   ├── Program.cs
 │   └── appsettings.json
 │
-├── ContactsSystemApplication
-│   ├── AuditLogs
-│   ├── Contacts
-│   ├── Countries
-│   ├── Interfaces
-│   ├── Requests
-│   └── Services
+├── ContactsSystemApplication/
+│   ├── AuditLogs/
+│   ├── Contacts/
+│   ├── Countries/
+│   ├── Interfaces/
+│   ├── Requests/
+│   └── Services/
 │
-├── ContactsSystemDomain
-│   └── Entities
+├── ContactsSystemDomain/
+│   └── Entities/
 │
-└── ContactsSystemInfrastructure
-    ├── Persistence
-    │   ├── Configurations
+└── ContactsSystemInfrastructure/
+    ├── Persistence/
+    │   ├── Configurations/
     │   └── ContactsDbContext.cs
-    ├── Repositories
-    └── Security
+    ├── Repositories/
+    └── Security/
 ```
 
 ### Layer Responsibilities
 
 **1. Domain Layer**
+
 - Contains core domain entities.
 - Encapsulates business rules.
 - Controls entity state through domain methods.
 - Remains independent of infrastructure and API concerns.
 
 **2. Application Layer**
+
 - Contains application services and use cases.
 - Defines repository and service interfaces.
 - Contains DTOs and request models.
@@ -149,6 +242,7 @@ ContactsSystemCleanArch
 - Defines audit logging and query abstractions.
 
 **3. Infrastructure Layer**
+
 - Implements repository interfaces.
 - Configures Entity Framework Core.
 - Provides database access through DbContext.
@@ -156,6 +250,7 @@ ContactsSystemCleanArch
 - Handles database configurations and relationships.
 
 **4. API Layer**
+
 - Exposes RESTful endpoints.
 - Handles HTTP requests and responses.
 - Configures authentication and authorization.
@@ -164,23 +259,25 @@ ContactsSystemCleanArch
 
 ### Dependency Direction
 
+The Domain layer contains the core business entities and rules.
+
 The Application layer depends on Domain abstractions and entities. Infrastructure implements Application interfaces, while the API acts as the application's entry point and composes dependencies through Dependency Injection.
 
 ---
 
-## Security Architecture
+## 🔒 Security Architecture
 
-The project implements security through the following layers:
+The project implements security through multiple layers:
 
 | Layer | Security Mechanism |
 |---|---|
-| 1 | HTTPS & CORS |
+| 1 | HTTPS and CORS |
 | 2 | JWT Authentication |
 | 3 | Role-Based Authorization |
 | 4 | Ownership-Based Authorization |
-| 5 | Refresh Tokens & Logout |
+| 5 | Refresh Tokens and Logout |
 | 6 | Rate Limiting |
-| 7 | Logging & Auditing |
+| 7 | Logging and Auditing |
 
 ### Ownership Protection
 
@@ -191,17 +288,17 @@ Contact ownership is assigned using the authenticated user's identity.
 - Users cannot change contact ownership through update requests.
 - Unauthorized access to another user's contact is rejected.
 
-### Password & Session Security
+### Password and Session Security
 
 - Passwords are stored using password hashing.
 - Access tokens are used for authenticated API requests.
 - Refresh tokens support session renewal.
-- Refresh tokens are stored securely as hashes.
+- Refresh tokens are stored as hashes.
 - Revoked or expired refresh tokens cannot be used to renew sessions.
 
 ---
 
-## Logging & Auditing
+## 📋 Logging and Auditing
 
 Audit records are stored in the `AuditLogs` database table.
 
@@ -209,14 +306,14 @@ Each record contains:
 
 | Field | Description |
 |---|---|
-| AuditLogId | Unique audit record identifier |
-| UserId | User responsible for the event, when available |
-| Action | Operation performed |
-| EntityName | Entity affected |
-| EntityId | Identifier of the affected entity |
-| Outcome | Operation result |
-| TimestampUtc | UTC event timestamp |
-| TraceId | Request correlation identifier, when available |
+| `AuditLogId` | Unique audit record identifier |
+| `UserId` | User responsible for the event, when available |
+| `Action` | Operation performed |
+| `EntityName` | Entity affected |
+| `EntityId` | Identifier of the affected entity |
+| `Outcome` | Operation result |
+| `TimestampUtc` | UTC event timestamp |
+| `TraceId` | Request correlation identifier, when available |
 
 Audit logging supports monitoring authentication events and contact management operations.
 
@@ -224,11 +321,11 @@ Audit records are exposed through an administrator-restricted API endpoint.
 
 ---
 
-## Database
+## 🗄️ Database
 
-The application uses Microsoft SQL Server with Entity Framework Core.
+The application uses **Microsoft SQL Server** with **Entity Framework Core**.
 
-Main entities include:
+### Main Entities
 
 - Contacts
 - Countries
@@ -242,32 +339,39 @@ Entity configurations are maintained separately from domain entities.
 
 ---
 
-## Data Access & Design Patterns
+## 🧩 Data Access and Design Patterns
 
 ### Repository Pattern
-Encapsulates database operations behind interfaces.
+
+Encapsulates database operations behind interfaces, separating data access from application logic.
 
 ### Unit of Work
+
 Coordinates operations that require database transactions.
 
 ### Dependency Injection
+
 Provides application dependencies through constructor injection.
 
 ### DTOs
+
 Transfers data across application boundaries without exposing domain entities directly.
 
 ### Asynchronous Programming
+
 Uses asynchronous database and application operations.
 
 ### EF Core Change Tracking
-Tracks modifications to entities and persists changes through `SaveChangesAsync`.
+
+Tracks entity modifications and persists changes through `SaveChangesAsync`.
 
 ### Separation of Concerns
+
 Keeps domain rules, application logic, infrastructure, and API responsibilities separate.
 
 ---
 
-## Installation & Setup
+## ⚙️ Installation and Setup
 
 ### Requirements
 
@@ -281,6 +385,7 @@ Keeps domain rules, application logic, infrastructure, and API responsibilities 
 
 ```bash
 git clone https://github.com/Albarafahed/ContactsSystemCleanArchitecture.git
+cd ContactsSystemCleanArchitecture
 ```
 
 ### 2. Open the Solution
@@ -296,7 +401,7 @@ Example:
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "YourConnection"
+    "DefaultConnection": "YOUR_SQL_SERVER_CONNECTION_STRING"
   }
 }
 ```
@@ -320,13 +425,13 @@ Do not store production signing keys in source control.
 ### 6. Build and Run
 
 - Build the solution.
-- Set `ContactSystemApi` as the Startup Project.
+- Set `ContactsSystemApi` as the Startup Project.
 - Run the application.
 - Open Swagger to explore and test the API endpoints.
 
 ---
 
-## API Documentation
+## 📖 API Documentation
 
 Swagger / OpenAPI provides interactive API documentation.
 
@@ -341,7 +446,7 @@ Use it to:
 
 ---
 
-## Testing
+## 🧪 Testing
 
 Important testing scenarios include:
 
@@ -355,10 +460,13 @@ Important testing scenarios include:
 - Audit record generation.
 - Admin-only access to audit logs.
 - Pagination and filtering validation.
+- Rate-limit enforcement.
+
+Features should be considered complete only after implementation and appropriate testing.
 
 ---
 
-## Current Project Scope
+## 🎯 Current Project Scope
 
 This project focuses on secure backend development and contact management.
 
@@ -372,49 +480,51 @@ Its main objectives are to demonstrate:
 - Transaction management.
 - Audit logging and monitoring.
 
-Features should only be considered complete after implementation and appropriate testing.
-
 ---
 
-## Future Improvements
+## 🔮 Future Improvements
 
 Potential areas for further development:
 
-### API & Validation
+### API and Validation
+
 - FluentValidation.
 - API versioning.
 - Advanced search capabilities.
 
 ### Testing
+
 - Unit testing.
 - Integration testing.
 - Automated security testing.
 
-### Infrastructure & Deployment
+### Infrastructure and Deployment
+
 - Docker containerization.
 - Cloud deployment.
 - Secure secrets management.
 - CI/CD pipelines.
 
 ### Monitoring
+
 - Structured application logging.
 - Request correlation and Trace ID propagation.
 - Advanced audit reporting.
 
 ---
 
-## Author
+## 👨‍💻 Author
 
 **Albara Fahed Alharissy**
 
 .NET Backend Developer
 
-- GitHub: https://github.com/Albarafahed
-- LinkedIn: https://www.linkedin.com/in/albara-csharp-developer/
+- GitHub: [Albarafahed](https://github.com/Albarafahed)
+- LinkedIn: [Albara Fahed Alharissy](https://www.linkedin.com/in/albara-csharp-developer/)
 
 ---
 
-## Support
+## ⭐ Support
 
 If you find this project useful, consider giving it a ⭐ on GitHub.
 
@@ -422,6 +532,6 @@ Feedback and suggestions are welcome.
 
 ---
 
-## License
+## 📄 License
 
 No license file is currently included in this repository.
