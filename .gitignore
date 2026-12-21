@@ -39,7 +39,7 @@
 # ==========================================
 
 # Local application settings (may contain secrets)
-# appsettings.json
+appsettings.json
 appsettings.*.json
 
 # ==========================================
